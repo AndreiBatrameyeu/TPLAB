@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Летальный исход — АИС «Аренда и обучение на лётном устройстве». Бронирование занятий и полётов, абонементы и расписание.">
+  <title>Летальный исход — Аренда и обучение на лётном устройстве</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+  <script src="people.js" defer></script>
+  <script src="devices.js" defer></script>
+  <script src="view.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="logo">
+      <a href="#home" aria-label="Летальный исход — на главную">✈ Летальный исход</a>
+    </div>
+
+    <nav class="main-nav nav-client" aria-label="Меню клиента">
+      <ul>
+        <li><a href="#home">Главная</a></li>
+        <li><a href="#cabinet-client">Личный кабинет</a></li>
+        <li><a href="#schedule">Расписание</a></li>
+        <li><a href="#my-records">Мои записи</a></li>
+      </ul>
+    </nav>
+
+    <nav class="main-nav nav-instructor" aria-label="Меню инструктора">
+      <ul>
+        <li><a href="#home">Главная</a></li> 
+        <li><a href="#cabinet-instructor">Личный кабинет</a></li>
+        <li><a href="#instructor-schedule">Моё расписание</a></li>
+      </ul>
+    </nav>
+
+    <nav class="main-nav nav-admin" aria-label="Меню администратора">
+      <ul>
+        <li><a href="#home">Главная</a></li> 
+        <li><a href="#cabinet-admin">Личный кабинет</a></li>
+        <li><a href="#admin-panel">Админ-панель</a></li>
+        <li><a href="#admin-schedule">Расписание</a></li>
+      </ul>
+    </nav>
+
+    <nav class="main-nav nav-manager" aria-label="Меню руководителя">
+      <ul>
+        <li><a href="#home">Главная</a></li> 
+        <li><a href="#cabinet-manager">Личный кабинет</a></li>
+        <li><a href="#reports">Отчёты и графики</a></li>
+      </ul>
+    </nav>
+
+    <div class="auth-block">
+      <a href="#login" id="auth-link" class="btn btn-outline-light">Войти/выйти</a>
+    </div>
+  </header>
+
+  <main>
+
+      <section id="home" class="screen">
+          <h1>Добро пожаловать в Летальный исход</h1>
+          <p class="lead">Аренда и обучение на парашютах, дельтапланах, парапланах и аэропланах.</p>
+
+          <div class="home-actions">
+              <a href="#schedule" class="btn btn-primary">Посмотреть расписание для брони полёта</a>
+              <a href="#login" class="btn btn-outline">Войти</a>
+              <a href="#register" class="btn btn-outline">Зарегистрироваться</a>
+          </div>
+
+          <h2>Наши лётные устройства</h2>
+          <ul class="devices-list">
+              <li class="device device-parachute"><strong>Парашют</strong><span>Прыжки в связке с инструктором и обучение</span></li>
+              <li class="device device-hangglider"><strong>Дельтаплан</strong><span>Полёты и обучение управлению</span></li>
+              <li class="device device-paraglider"><strong>Параплан</strong><span>Полёты на склонах и обучение</span></li>
+              <li class="device device-airplane"><strong>Аэроплан</strong><span>Прогулочные полёты и курс пилотирования</span></li>
+          </ul>
+      </section>
+
+    <section id="cabinet-client" class="screen">
+      <h1>Личный кабинет (Клиент)</h1>
+
+      <div class="profile-card role-client">
+        <div class="profile-header">
+          <h2 class="profile-name" data-user-name></h2>
+          <a href="#login" class="btn btn-danger btn-small" data-logout>Выйти</a>
+        </div>
+        <p class="profile-info">Телефон: <strong data-user-phone></strong></p>
+        <p class="profile-info">VIP-статус: <span class="status status-vip" data-user-vip></span></p>
+        <p class="hint">VIP-статус присваивается автоматически при регулярном посещении и даёт скидку на будущие брони.</p>
+
+        <h3>Доступные действия</h3>
+        <ul class="actions-list">
+          <li><a href="#schedule" class="btn btn-primary">Просмотр свободного времени</a></li>
+          <li><a href="#my-records" class="btn btn-secondary">Просмотр своих броней</a></li>
+          <li><a href="#my-subscriptions" class="btn btn-secondary">Мои абонементы</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="cabinet-instructor" class="screen role-instructor">
+      <h1>Личный кабинет (Инструктор)</h1>
+
+      <div class="profile-card role-instructor">
+        <div class="profile-header">
+          <h2 class="profile-name" data-user-name></h2>
+          <a href="#login" class="btn btn-danger btn-small" data-logout>Выйти</a>
+        </div>
+        <p class="profile-info">Должность: <strong>Инструктор</strong></p>
+        <p class="profile-info">Телефон: <strong data-user-phone></strong></p>
+
+        <h3>Доступные действия</h3>
+        <ul class="actions-list">
+          <li><a href="#instructor-schedule" class="btn btn-primary">Просмотр рабочего расписания</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="cabinet-admin" class="screen role-admin">
+      <h1>Личный кабинет (Администратор)</h1>
+
+      <div class="profile-card role-admin">
+        <div class="profile-header">
+          <h2 class="profile-name" data-user-name></h2>
+          <a href="#login" class="btn btn-danger btn-small" data-logout>Выйти</a>
+        </div>
+        <p class="profile-info">Должность: <strong>Администратор</strong></p>
+        <p class="profile-info">Телефон: <strong data-user-phone></strong></p>
+
+        <h3>Доступные действия</h3>
+        <ul class="actions-list">
+          <li><a href="#admin-panel" class="btn btn-primary">Панель администратора</a></li>
+          <li><a href="#admin-schedule" class="btn btn-secondary">Управление расписанием</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="cabinet-manager" class="screen role-manager">
+      <h1>Личный кабинет (Руководитель)</h1>
+
+      <div class="profile-card role-manager">
+        <div class="profile-header">
+          <h2 class="profile-name" data-user-name></h2>
+          <a href="#login" class="btn btn-danger btn-small" data-logout>Выйти</a>
+        </div>
+        <p class="profile-info">Должность: <strong>Руководитель организации</strong></p>
+
+        <h3>Доступные действия</h3>
+        <ul class="actions-list">
+          <li><a href="#reports" class="btn btn-primary">Просмотр отчётов и графиков</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="login" class="screen">
+      <h1>Вход в систему</h1>
+      <form id="login-form" class="form-card" action="#cabinet-client" method="get">
+        <label for="login-username">Логин</label>
+        <input id="login-username" type="text" name="username" placeholder="Введите логин">
+
+        <div class="or-divider"><span>или</span></div>
+
+        <label for="login-phone">Телефон</label>
+        <input id="login-phone" type="tel" name="phone" placeholder="+375XXXXXXXXX">
+
+        <label for="login-password">Пароль</label>
+        <input id="login-password" type="password" name="password" required>
+
+        <button type="submit" class="btn btn-primary btn-block">Войти</button>
+        <p class="hint">Достаточно ввести логин или телефон.</p>
+        <p class="hint">Нет аккаунта? <a href="#register">Зарегистрироваться</a></p>
+      </form>
+    </section>
+
+    <section id="register" class="screen">
+      <h1>Регистрация клиента</h1>
+      <form id="register-form" class="form-card" action="#cabinet-client" method="get">
+        <label for="reg-fio">ФИО</label>
+        <input id="reg-fio" type="text" name="fio" placeholder="Иванов Иван Иванович" required>
+
+        <label for="reg-phone">Телефон</label>
+        <input id="reg-phone" type="tel" name="phone" placeholder="+375XXXXXXXXX" required>
+
+        <label for="reg-password">Придумайте пароль</label>
+        <input id="reg-password" type="password" name="password" required>
+
+        <label for="reg-password-confirm">Повторите пароль</label>
+        <input id="reg-password-confirm" type="password" name="password_confirm" required>
+
+        <button type="submit" class="btn btn-primary btn-block">Зарегистрироваться</button>
+      </form>
+    </section>
+
+    <section id="schedule" class="screen">
+      <h1>Расписание свободных слотов</h1>
+
+      <form id="schedule-filter-form" class="filters" action="#schedule" method="get">
+        <div class="filter-field">
+          <label for="filter-device">Тип устройства</label>
+          <select id="filter-device" name="device">
+            <option value="">Все</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="filter-date">Дата</label>
+          <input id="filter-date" type="date" name="date">
+        </div>
+        <button type="submit" class="btn btn-secondary">Фильтровать</button>
+        <button type="button" class="btn btn-outline" data-action="toggle-sort">Сортировать по времени</button>
+      </form>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">Свободные слоты для бронирования</caption>
+          <thead>
+            <tr>
+              <th scope="col">Дата</th>
+              <th scope="col">Время</th>
+              <th scope="col">Площадка</th>
+              <th scope="col">Устройство</th>
+              <th scope="col">Инструктор</th>
+              <th scope="col">Действие</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-body"></tbody>
+        </table>
+      </div>
+      <p class="hint">Слоты, начинающиеся менее чем через 2 часа, недоступны для выбора.</p>
+
+      <nav class="pagination" id="pager-schedule" aria-label="Страницы списка">
+        <button type="button" class="btn btn-small btn-outline" data-pager-prev>← Назад</button>
+        <span class="pager-info"></span>
+        <button type="button" class="btn btn-small btn-outline" data-pager-next>Вперёд →</button>
+      </nav>
+    </section>
+
+    <section id="booking" class="screen">
+      <h1>Бронирование занятия / полёта</h1>
+
+      <div class="fixed-slot">
+        <h2>Выбранный слот</h2>
+        <dl class="slot-list">
+          <dt>Дата</dt><dd data-slot-field="date"></dd>
+          <dt>Время</dt><dd data-slot-field="time"></dd>
+          <dt>Площадка</dt><dd data-slot-field="place"></dd>
+          <dt>Устройство</dt><dd data-slot-field="device"></dd>
+          <dt>Инструктор</dt><dd data-slot-field="instructor"></dd>
+        </dl>
+        <p class="hint"><a href="#schedule">Выбрать другой слот</a></p>
+      </div>
+
+      <form id="booking-form" class="form-card" action="#payment" method="get">
+        <label for="bk-service">Вид услуги</label>
+        <select id="bk-service" name="service" required>
+          <option value="flight">Полёт</option>
+          <option value="training">Обучение</option>
+        </select>
+
+        <label for="bk-training-type">Вид обучения</label>
+        <select id="bk-training-type" name="training_type">
+          <option value="group">Групповое</option>
+          <option value="individual">Индивидуальное</option>
+        </select>
+
+        <label for="bk-people">Количество человек</label>
+        <input id="bk-people" type="number" name="people" min="1" value="1" required>
+
+        <p class="amount"><span id="bk-price-label">Стоимость с учётом VIP-скидки 10%:</span> <strong id="bk-price">108 BYN</strong></p>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Оплатить сейчас</button>
+          <button type="submit" class="btn btn-secondary" formaction="#booking-success">Забронировать и оплатить позже</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="payment" class="screen">
+      <h1>Оплата услуг</h1>
+
+      <form id="payment-form" class="form-card payment-wrapper" action="#paid-success" method="get">
+        <fieldset id="pay-service-set">
+          <legend>Что оплачиваем</legend>
+          <label><input type="radio" name="pay-service" value="flight" checked> Полёт</label>
+          <label><input type="radio" name="pay-service" value="training"> Обучение</label>
+        </fieldset>
+
+        <fieldset class="training-payment-options">
+          <legend>Вариант оплаты</legend>
+          <label><input type="radio" name="pay-variant" value="day" checked> За один день</label>
+          <label><input type="radio" name="pay-variant" value="month"> За месяц занятий</label>
+          <label><input type="radio" name="pay-variant" value="course"> За весь курс</label>
+        </fieldset>
+
+        <p class="amount">Сумма к оплате: <strong id="pay-amount">0 BYN</strong></p>
+        <p class="hint" id="pay-hint" hidden></p>
+        <p class="hint training-payment-options" id="pay-plan-info" hidden></p>
+
+        <label for="card-number">Номер карты</label>
+        <input id="card-number" type="text" name="card" inputmode="numeric" placeholder="XXXX XXXX XXXX XXXX" maxlength="19" autocomplete="off" required>
+
+        <div class="card-row">
+          <div>
+            <label for="card-expiry">Срок действия</label>
+            <input id="card-expiry" type="text" name="expiry" placeholder="MM/YY" maxlength="5" autocomplete="off" required>
+          </div>
+          <div>
+            <label for="card-cvc">CVC</label>
+            <input id="card-cvc" type="password" name="cvc" inputmode="numeric" maxlength="3" placeholder="***" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Оплатить</button>
+      </form>
+    </section>
+
+    <section id="my-records" class="screen">
+      <h1>Мои записи</h1>
+
+      <div class="filters">
+        <nav class="tabs" aria-label="Тип записей">
+          <a href="#my-records" class="btn btn-outline is-current" aria-current="page">Все записи</a>
+          <a href="#my-subscriptions" class="btn btn-outline">Только абонементы</a>
+        </nav>
+        <button type="button" class="btn btn-outline" data-action="toggle-records-active" aria-pressed="false">Только активные</button>
+        <button type="button" class="btn btn-outline" data-action="toggle-records-sort">Сортировать по дате</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">Брони и абонементы клиента</caption>
+          <thead>
+            <tr>
+              <th scope="col">Тип</th>
+              <th scope="col">ID</th>
+              <th scope="col">Дата / Срок</th>
+              <th scope="col">Устройство</th>
+              <th scope="col">Статус</th>
+              <th scope="col">Просмотр</th>
+              <th scope="col">Управление</th>
+            </tr>
+          </thead>
+          <tbody id="my-records-body"></tbody>
+        </table>
+      </div>
+
+      <nav class="pagination" id="pager-my-records" aria-label="Страницы списка записей">
+        <button type="button" class="btn btn-small btn-outline" data-pager-prev>← Назад</button>
+        <span class="pager-info"></span>
+        <button type="button" class="btn btn-small btn-outline" data-pager-next>Вперёд →</button>
+      </nav>
+    </section>
+
+    <section id="my-subscriptions" class="screen">
+      <h1>Мои абонементы</h1>
+
+      <div class="filters">
+        <nav class="tabs" aria-label="Тип записей">
+          <a href="#my-records" class="btn btn-outline">← Все записи</a>
+        </nav>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">Активные и архивные абонементы клиента</caption>
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Начало</th>
+              <th scope="col">Окончание</th>
+              <th scope="col">Заморожен</th>
+              <th scope="col">Статус</th>
+              <th scope="col">Просмотр</th>
+              <th scope="col">Управление</th>
+            </tr>
+          </thead>
+          <tbody id="my-subscriptions-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="no-records" class="screen">
+      <h1>Мои записи</h1>
+      <div class="empty-box">
+        <p><strong>У вас пока нет броней и абонементов.</strong></p>
+        <p>Выберите свободный слот в расписании, чтобы забронировать занятие или полёт.</p>
+        <a href="#schedule" class="btn btn-primary">Перейти к расписанию</a>
+      </div>
+    </section>
+
+    <section id="record-detail" class="screen">
+      <h1>Полная информация о записи</h1>
+
+      <div class="detail-card">
+          <h2>Бронь #<span data-record-field="id"></span></h2>
+          <dl>
+              <dt>Дата</dt>
+              <dd data-record-field="date"></dd>
+              <dt>Время</dt>
+              <dd data-record-field="time"></dd>
+              <dt>Адрес площадки</dt>
+              <dd data-record-field="place"></dd>
+              <dt>Тип устройства</dt>
+              <dd data-record-field="device"></dd>
+              <dt>Инструктор</dt>
+              <dd data-record-field="instructor"></dd>
+
+              
+              <dt>Тип обучения</dt>
+              <dd data-record-field="trainingType"></dd>
+              <dt>Кол-во человек</dt>
+              <dd data-record-field="peopleCount"></dd>
+              <dt>Статус оплаты</dt>
+              <dd><span class="status status-confirmed" data-record-field="paymentStatus"></span></dd>
+              <dt>Статус брони</dt>
+              <dd data-record-field="bookingStatus"></dd>
+          </dl>
+
+          <div class="detail-actions">
+              <a href="#my-records" class="btn btn-outline detail-back">← Назад к записям</a>
+          </div>
+      </div>
+    </section>
+
+    <section id="subscription-detail" class="screen">
+      <h1>Полная информация об абонементе</h1>
+
+      <div class="detail-card">
+          <h2>Абонемент #<span data-record-field="id"></span></h2>
+          <dl>
+              <dt>Начало действия</dt>
+              <dd data-record-field="startDate"></dd>
+              <dt>Окончание действия</dt>
+              <dd data-record-field="endDate"></dd>
+              <dt>Статус</dt>
+              <dd><span class="status status-active" data-record-field="subStatusText"></span></dd>
+              <dt>Заморожен</dt>
+              <dd data-record-field="isFrozenText"></dd>
+              <dt>Срок заморозки</dt>
+              <dd data-record-field="freezeDuration"></dd> 
+              <dt>Оплачено</dt>
+              <dd data-record-field="paidStatus"></dd> 
+              <dt>Тариф</dt>
+              <dd data-record-field="planText"></dd>
+              <dt>Время занятий</dt>
+              <dd data-record-field="scheduleText"></dd>
+              <dt>Занятия</dt>
+              <dd><ol id="sub-sessions"></ol></dd>
+          </dl>
+
+          <div class="detail-actions">
+              <a href="#my-records" class="btn btn-outline detail-back">← Назад к записям</a>
+              <a href="#freeze" class="btn btn-primary">Заморозить абонемент</a>
+          </div>
+      </div>
+    </section>
+
+    <section id="cancel-booking" class="screen">
+      <h1>Отмена записи</h1>
+
+      <div class="confirm-box">
+        <p>Вы уверены, что хотите отменить <span data-flash-field="recordKind">бронь</span> <strong>#<span data-flash-field="recordId"></span></strong>?</p>
+        <p class="hint">Слот (для абонемента — все занятия) будет освобождён в расписании: инструктор и устройство станут доступны для других клиентов.</p>
+        <div class="detail-actions detail-actions-center">
+          <a href="#cancel-success" class="btn btn-danger" data-action="cancel-record">Да, отменить</a>
+          <a href="#my-records" class="btn btn-outline">Нет, вернуться</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="freeze" class="screen">
+      <h1>Заморозка абонемента</h1>
+
+      <form id="freeze-form" class="form-card" action="#freeze-success" method="get">
+        <p class="profile-info">Абонемент: <strong>#<span data-flash-field="recordId"></span></strong> (<span data-flash-field="subStart"></span> — <span data-flash-field="subEnd"></span>)</p>
+
+        <label for="freeze-start">Дата начала заморозки</label>
+        <input id="freeze-start" type="date" name="start" required>
+
+        <label for="freeze-end">Дата окончания заморозки</label>
+        <input id="freeze-end" type="date" name="end" required>
+
+        <button type="submit" class="btn btn-primary btn-block">Подтвердить заморозку</button>
+        <p class="hint">Максимальный срок заморозки — 14 дней. Срок действия абонемента продлевается на количество дней заморозки.</p>
+      </form>
+    </section>
+
+    <section id="instructor-schedule" class="screen role-instructor">
+      <h1>Моё рабочее расписание</h1>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">Рабочее расписание инструктора</caption>
+          <thead>
+            <tr>
+              <th scope="col">Дата</th>
+              <th scope="col">Время</th>
+              <th scope="col">Устройство</th>
+              <th scope="col">Площадка</th>
+              <th scope="col">Статус</th>
+              <th scope="col">Основание</th>
+            </tr>
+          </thead>
+          <tbody id="instructor-body"></tbody>
+        </table>
+      </div>
+      <p class="hint">Подсвечено ближайшее занятие.</p>
+
+      <nav class="pagination" id="pager-instructor" aria-label="Страницы списка">
+        <button type="button" class="btn btn-small btn-outline" data-pager-prev>← Назад</button>
+        <span class="pager-info"></span>
+        <button type="button" class="btn btn-small btn-outline" data-pager-next>Вперёд →</button>
+      </nav>
+    </section>
+
+    <section id="reports" class="screen role-manager">
+      <h1>Отчёты и графики</h1>
+
+      <form id="report-form" class="form-card form-card-wide" action="#reports" method="get">
+        <label for="report-type">Тип отчёта</label>
+        <select id="report-type" name="type">
+          <option>Суммарное количество часов работы устройств</option>
+          <option>Суммарное количество часов работы инструкторов</option>
+          <option>Суммарное количество часов занятий</option>
+          <option>Минимальное и максимальное количество часов по периодам</option>
+          <option>График занятости инструкторов</option>
+          <option>Количество человек, пришедших на занятия / полёты</option>
+        </select>
+
+        <div class="card-row">
+          <div>
+            <label for="report-from">Период с</label>
+            <input id="report-from" type="date" name="from">
+          </div>
+          <div>
+            <label for="report-to">по</label>
+            <input id="report-to" type="date" name="to">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Построить</button>
+      </form>
+
+      <figure class="chart-placeholder">
+        <div class="chart-area" id="report-chart"></div>
+        <figcaption id="report-caption"></figcaption>
+        <div class="table-wrap" id="report-table"></div>
+      </figure>
+
+      <div class="detail-actions">
+        <button type="button" class="btn btn-outline" data-action="export-pdf">Экспорт в PDF</button>
+        <button type="button" class="btn btn-outline" data-action="export-xlsx">Экспорт в Excel</button>
+      </div>
+    </section>
+
+    <section id="admin-panel" class="screen role-admin">
+      <h1>Панель администратора</h1>
+
+      <h2>Приём заказа по телефону: поиск клиента</h2>
+      <form id="admin-search-form" class="form-card" action="#admin-client" method="get">
+        <label for="search-fio">ФИО</label>
+        <input id="search-fio" type="text" name="fio" placeholder="Иванов Иван Иванович">
+
+        <label for="search-phone">Телефон</label>
+        <input id="search-phone" type="tel" name="phone" placeholder="+375XXXXXXXXX">
+
+        <button type="submit" class="btn btn-primary btn-block">Найти</button>
+      </form>
+
+      <h2>Клиенты</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">Список клиентов</caption>
+          <thead>
+            <tr>
+              <th scope="col">ФИО</th>
+              <th scope="col">Телефон</th>
+              <th scope="col">VIP</th>
+              <th scope="col">Управление</th>
+            </tr>
+          </thead>
+          <tbody id="clients-body"></tbody>
+        </table>
+      </div>
+
+      <nav class="pagination" id="pager-clients" aria-label="Страницы списка">
+        <button type="button" class="btn btn-small btn-outline" data-pager-prev>← Назад</button>
+        <span class="pager-info"></span>
+        <button type="button" class="btn btn-small btn-outline" data-pager-next>Вперёд →</button>
+      </nav>
+    </section>
+
+    <section id="admin-client" class="screen role-admin">
+      <h1>Клиент найден</h1>
+
+      <div class="profile-card role-client">
+        <div class="profile-header">
+          <h2 class="profile-name" data-client-field="fullName"></h2>
+        </div>
+        <p class="profile-info">Телефон: <strong data-client-field="phone"></strong></p>
+        <p class="profile-info">VIP-статус: <span class="status status-vip" data-client-field="vip"></span></p>
+
+        <h3>Действия от лица клиента</h3>
+        <ul class="actions-list">
+          <li><a href="#admin-booking" class="btn btn-primary">Создать бронь</a></li>
+          <li><a href="#admin-client-bookings" class="btn btn-secondary">Брони клиента</a></li>
+          <li><a href="#admin-panel" class="btn btn-outline">← К поиску</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="admin-register" class="screen role-admin">
+      <h1>Быстрая регистрация клиента</h1>
+      <p class="hint" id="areg-notice" hidden>Клиент с такими данными не найден — заполните данные для регистрации.</p>
+      <form id="admin-register-form" class="form-card" action="#admin-client" method="get">
+        <label for="areg-fio">ФИО</label>
+        <input id="areg-fio" type="text" name="fio" placeholder="Иванов Иван Иванович" required>
+
+        <label for="areg-phone">Телефон</label>
+        <input id="areg-phone" type="tel" name="phone" placeholder="+375XXXXXXXXX" required>
+
+        <button type="submit" class="btn btn-primary btn-block">Создать клиента</button>
+      </form>
+    </section>
+
+    <section id="admin-booking" class="screen role-admin">
+        <h1>Создание брони для клиента: <span data-client-field="shortName"></span></h1>
+
+        <h2>Выберите свободный слот</h2>
+
+        <form id="ab-filter-form" class="filters" action="#admin-booking" method="get">
+            <div class="filter-field">
+                <label for="ab-filter-device">Тип устройства</label>
+                <select id="ab-filter-device" name="device">
+                    <option value="">Все</option>
+          </select>
+            </div>
+            <div class="filter-field">
+                <label for="ab-filter-date">Дата</label>
+                <input id="ab-filter-date" type="date" name="date">
+            </div>
+            <button type="submit" class="btn btn-secondary">Фильтровать</button>
+            <button type="button" class="btn btn-outline" data-action="toggle-sort">Сортировать по времени</button>
+        </form>
+
+        <div class="table-wrap">
+            <table class="data-table">
+                <caption class="visually-hidden">Свободные слоты для бронирования клиенту</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Выбор</th>
+                        <th scope="col">Дата</th>
+                        <th scope="col">Время</th>
+                        <th scope="col">Площадка</th>
+                        <th scope="col">Устройство</th>
+                        <th scope="col">Инструктор</th>
+                    </tr>
+                </thead>
+                <tbody id="pick-body"></tbody>
+            </table>
+        </div>
+        <p class="hint">Показаны только свободные слоты. Слоты, начинающиеся менее чем через 2 часа, недоступны для выбора.</p>
+        <nav class="pagination" id="pager-pick" aria-label="Страницы списка">
+        <button type="button" class="btn btn-small btn-outline" data-pager-prev>← Назад</button>
+        <span class="pager-info"></span>
+        <button type="button" class="btn btn-small btn-outline" data-pager-next>Вперёд →</button>
+      </nav>
+
+
+        <form id="admin-booking-form" class="form-card" action="#admin-success" method="get">
+            <label for="admin-service">Вид услуги</label>
+            <select id="admin-service" name="service" required>
+                <option value="flight">Полёт</option>
+                <option value="training">Обучение</option>
+            </select>
+
+            <label for="admin-training-type">Вид обучения</label>
+            <select id="admin-training-type" name="training_type">
+                <option value="group">Групповое</option>
+                <option value="individual">Индивидуальное</option>
+            </select>
+
+            <label for="admin-people">Количество человек</label>
+            <input id="admin-people" type="number" name="people" min="1" value="1" required>
+
+            <button type="submit" class="btn btn-primary btn-block">Создать бронь</button>
+        </form>
+    </section>
+
+    <section id="admin-client-bookings" class="screen role-admin">
+      <h1>Брони клиента: <span data-client-field="shortName"></span></h1>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">Записи выбранного клиента</caption>
+          <thead>
+            <tr>
+              <th scope="col">Тип</th>
+              <th scope="col">ID</th>
+              <th scope="col">Дата</th>
+              <th scope="col">Устройство</th>
+              <th scope="col">Статус</th>
+              <th scope="col">Подробнее</th>
+              <th scope="col">Управление</th>
+            </tr>
+          </thead>
+          <tbody id="client-bookings-body"></tbody>
+        </table>
+      </div>
+      <div class="detail-actions">
+        <a href="#admin-client" class="btn btn-outline">← Назад к клиенту</a>
+      </div>
+    </section>
+
+    <section id="booking-edit" class="screen role-admin">
+      <h1>Редактирование брони #<span data-flash-field="recordId"></span></h1>
+      <form id="booking-edit-form" class="form-card" action="#admin-success" method="get">
+        <p class="profile-info">Слот: <strong data-slot-field="summary"></strong></p>
+
+        <label for="edit-service">Вид услуги</label>
+        <select id="edit-service" name="service">
+          <option value="flight">Полёт</option>
+          <option value="training" selected>Обучение</option>
+        </select>
+
+        <label for="edit-training-type">Вид обучения</label>
+        <select id="edit-training-type" name="training_type">
+          <option value="group">Групповое</option>
+          <option value="individual" selected>Индивидуальное</option>
+        </select>
+
+        <label for="edit-people">Количество человек</label>
+        <input id="edit-people" type="number" name="people" min="1" value="1" required>
+
+        <button type="submit" class="btn btn-primary btn-block">Сохранить изменения</button>
+      </form>
+    </section>
+
+    <section id="admin-cancel" class="screen role-admin">
+      <h1>Отмена записи клиента</h1>
+      <div class="confirm-box">
+        <p>Отменить <span data-flash-field="recordKind">бронь</span> <strong>#<span data-flash-field="recordId"></span></strong> клиента <span data-client-field="shortName"></span>?</p>
+        <p class="hint">Слот (для абонемента — все занятия) будет освобождён, клиент получит уведомление.</p>
+        <div class="detail-actions detail-actions-center">
+          <a href="#admin-success" class="btn btn-danger" data-action="admin-cancel-record">Да, отменить</a>
+          <a href="#admin-client-bookings" class="btn btn-outline">Нет, вернуться</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="client-edit" class="screen role-admin">
+      <h1>Редактирование клиента</h1>
+      <form id="client-edit-form" class="form-card" action="#admin-success" method="get">
+        <label for="cedit-fio">ФИО</label>
+        <input id="cedit-fio" type="text" name="fio" data-client-field="fullName" required>
+
+        <label for="cedit-phone">Телефон</label>
+        <input id="cedit-phone" type="tel" name="phone" data-client-field="phone" required>
+
+        <label for="cedit-password">Новый пароль</label>
+        <input id="cedit-password" type="password" name="password" placeholder="Оставьте пустым, чтобы не менять">
+
+        <p class="profile-info">VIP-статус: <span class="status status-vip" data-client-field="vip"></span></p>
+        <p class="hint">VIP-статус назначается системой автоматически и здесь только отображается.</p>
+
+        <button type="submit" class="btn btn-primary btn-block">Сохранить изменения</button>
+      </form>
+    </section>
+
+    <section id="client-delete" class="screen role-admin">
+      <h1>Удаление клиента</h1>
+      <div class="confirm-box">
+        <p>Удалить клиента <strong data-client-field="fullName"></strong>?</p>
+        <p class="hint">Будут удалены его учётные данные. Активные брони потребуется отменить заранее.</p>
+        <div class="detail-actions detail-actions-center">
+          <a href="#admin-success" class="btn btn-danger" data-action="delete-client">Да, удалить</a>
+          <a href="#admin-panel" class="btn btn-outline">Нет, вернуться</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="admin-schedule" class="screen role-admin">
+      <h1>Управление расписанием</h1>
+
+      <form id="as-filter-form" class="filters" action="#admin-schedule" method="get">
+        <div class="filter-field">
+          <label for="as-device">Тип устройства</label>
+          <select id="as-device" name="device">
+            <option value="">Все</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="as-date">Дата</label>
+          <input id="as-date" type="date" name="date">
+        </div>
+        <button type="submit" class="btn btn-secondary">Фильтровать</button>
+        <button type="button" class="btn btn-outline" data-action="toggle-sort">Сортировать по времени</button>
+        <a href="#slot-form" class="btn btn-primary admin-only" data-action="add-slot">+ Добавить слот</a>
+      </form>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">Слоты расписания</caption>
+          <thead>
+            <tr>
+              <th scope="col">Дата</th>
+              <th scope="col">Время</th>
+              <th scope="col">Площадка</th>
+              <th scope="col">Устройство</th>
+              <th scope="col">Инструктор</th>
+              <th scope="col">Статус</th>
+              <th scope="col">Управление</th>
+            </tr>
+          </thead>
+          <tbody id="admin-schedule-body"></tbody>
+        </table>
+      </div>
+
+      <nav class="pagination" id="pager-admin-schedule" aria-label="Страницы списка">
+        <button type="button" class="btn btn-small btn-outline" data-pager-prev>← Назад</button>
+        <span class="pager-info"></span>
+        <button type="button" class="btn btn-small btn-outline" data-pager-next>Вперёд →</button>
+      </nav>
+    </section>
+
+    <section id="slot-form" class="screen role-admin">
+      <h1>Слот расписания</h1>
+      <form id="slot-edit-form" class="form-card" action="#admin-success" method="get">
+
+        <label for="slot-date">Дата</label>
+        <input id="slot-date" type="date" name="date" required>
+
+        <div class="card-row">
+          <div>
+            <label for="slot-start">Начало</label>
+            <input id="slot-start" type="time" name="start" required>
+          </div>
+          <div>
+            <label for="slot-end">Окончание</label>
+            <input id="slot-end" type="time" name="end" required>
+          </div>
+        </div>
+
+        <label for="slot-place">Площадка</label>
+        <select id="slot-place" name="place" required></select>
+
+        <label for="slot-device">Лётное устройство</label>
+        <select id="slot-device" name="device" required></select>
+
+        <label for="slot-instructor">Инструктор</label>
+        <select id="slot-instructor" name="instructor" required></select>
+
+        <button type="submit" class="btn btn-primary btn-block">Сохранить слот</button>
+      </form>
+    </section>
+
+    <section id="slot-delete" class="screen role-admin">
+      <h1>Удаление слота</h1>
+      <div class="confirm-box">
+        <p>Удалить слот <strong data-slot-field="when"></strong> (<span data-slot-field="deviceInstructor"></span>)?</p>
+        <p class="hint">Если на слот есть активная бронь, удаление невозможно.</p>
+        <div class="detail-actions detail-actions-center">
+          <a href="#admin-success" class="btn btn-danger" data-action="delete-slot">Да, удалить</a>
+          <a href="#admin-schedule" class="btn btn-outline">Нет, вернуться</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking-success" class="screen">
+      <div class="success-box">
+        <h1>Успешно!</h1>
+        <p>Слот успешно забронирован. Ваша бронь <strong>#<span data-flash-field="bookingId"></span></strong> создана.</p>
+        <p><em>Статус брони — «Не оплачена». Вы можете оплатить её в разделе «Мои записи».</em></p>
+        <div class="detail-actions detail-actions-center">
+          <a href="#my-records" class="btn btn-primary">Перейти к моим записям</a>
+          <a href="#cabinet-client" class="btn btn-outline">Вернуться в личный кабинет</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="paid-success" class="screen">
+      <div class="success-box">
+        <h1>Успешно!</h1>
+        <p>Оплата прошла успешно. <span data-flash-field="paidKind"></span> <strong>#<span data-flash-field="paidId"></span></strong> <span data-flash-field="paidVerb"></span>.</p>
+        <p><span data-flash-field="paidNote"></span></p>
+        <div class="detail-actions detail-actions-center">
+          <a href="#my-records" class="btn btn-primary">Перейти к моим записям</a>
+          <a href="#cabinet-client" class="btn btn-outline">Вернуться в личный кабинет</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="cancel-success" class="screen">
+      <div class="success-box">
+        <h1>Успешно!</h1>
+        <p><strong data-flash-field="cancelTitle"></strong> <span data-flash-field="cancelVerb"></span>.</p>
+        <p id="cancel-slot-note">Временной слот в расписании освобождён, инструктор и лётное устройство доступны для других клиентов.</p>
+        <a href="#my-records" class="btn btn-primary">Вернуться к списку записей</a>
+      </div>
+    </section>
+
+    <section id="freeze-success" class="screen">
+      <div class="success-box">
+        <h1>Успешно!</h1>
+        <p>Абонемент <strong>#<span data-flash-field="subId"></span></strong> успешно заморожен.</p>
+        <p>Срок действия абонемента будет автоматически продлён на количество дней заморозки.</p>
+        <p data-flash-field="freezeNote"></p>
+        <a href="#my-records" class="btn btn-primary">Вернуться к списку записей</a>
+      </div>
+    </section>
+
+    <section id="admin-success" class="screen role-admin">
+      <div class="success-box">
+        <h1>Успешно!</h1>
+        <p data-flash-field="adminMessage">Изменения сохранены.</p>
+        <div class="detail-actions detail-actions-center">
+          <a href="#admin-panel" class="btn btn-primary">В панель администратора</a>
+          <a href="#admin-schedule" class="btn btn-outline">К расписанию</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="error" class="screen">
+      <div class="error-box">
+        <h1>Ошибка</h1>
+        <p id="error-message">Что-то пошло не так. Проверьте введённые данные и попробуйте снова.</p>
+        <div class="detail-actions detail-actions-center">
+          <a href="#" class="btn btn-outline" data-action="back">Вернуться назад</a>
+          <a href="#home" class="btn btn-primary">На главную</a>
+          <a href="#login" class="btn btn-outline">К форме входа</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-col">
+      <h2>Летальный исход</h2>
+      <p>Аренда и обучение на лётных устройствах</p>
+    </div>
+    <div class="footer-col">
+      <h2>Контакты</h2>
+      <p>+375 (29) 000-00-00</p>
+      <p>info@letalny-iskhod.by</p>
+    </div>
+    <p class="copyright">© 2026 Летальный исход. Все права защищены.</p>
+  </footer>
+
+</body>
+</html>
